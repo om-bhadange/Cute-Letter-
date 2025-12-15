@@ -1,0 +1,334 @@
+:root {
+  --bg: #fff5fb;
+  --accent: #ff6b9a;
+  --soft: #ffd6e1;
+  --text: #4b2230;
+  --muted: #7a5163;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: var(--bg);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  padding: 20px;
+  color: var(--text);
+}
+
+.wrap {
+  width: 360px;
+  max-width: 92vw;
+  text-align: center;
+}
+
+h1 { margin-bottom: 6px; font-size: 20px; }
+.sub { color: var(--muted); font-size: 13px; margin-bottom: 14px; }
+
+/* Hide checkbox */
+input[type="checkbox"] { position: absolute; left: -9999px; }
+
+/* Envelope box */
+.envelope {
+  width: 320px;
+  height: 200px;
+  margin: auto;
+  position: relative;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #fff, #fff8fb);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.08);
+  cursor: pointer;
+  overflow: visible;
+  transform-origin: center;
+  transition: transform 280ms ease;
+}
+
+/* Envelope flap */
+.flap {
+  position: absolute;
+  top: -6px;
+  left: 0; right: 0;
+  height: 120px;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+.flap::before {
+  content: "";
+  width: 0; height: 0;
+  border-left: 160px solid transparent;
+  border-right: 160px solid transparent;
+  border-bottom: 90px solid var(--accent);
+  border-radius: 6px;
+  box-shadow: 0 8px 22px rgba(255,107,154,0.12);
+  transition: transform 520ms cubic-bezier(.2,.95,.15,1);
+  transform-origin: top;
+  transform: translateY(-12px);
+}
+
+/* Pop heart */
+/* .heart {
+  position: absolute;
+  top: 30px;
+  left: 50%;
+  transform: translateX(-50%) scale(0);
+  width: 60px;
+  height: 60px;
+  background: radial-gradient(circle at 35% 30%, #fff2f6, var(--soft));
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 25px;
+  color: var(--accent);
+  opacity: 0;
+  z-index: 6;
+  transition: transform 380ms cubic-bezier(.22,.9,.3,1), opacity 200ms;
+} */
+.heart::after { content: "❤"; }
+
+/* Floating hearts - initially hidden/scaled */
+/* .float-heart {
+  position: absolute;
+  font-size: 16px;
+  color: var(--accent);
+  opacity: 0;
+  transform: translateY(0) scale(0.7);
+  z-index: 5;
+  pointer-events: none;
+  filter: drop-shadow(0 8px 18px rgba(255,107,154,0.08));
+} */
+
+/* place them around the envelope */
+.float-heart.h1 { left: 12%; top: 40%; }
+.float-heart.h2 { left: 28%; top: 18%; font-size: 18px; }
+.float-heart.h3 { left: 68%; top: 22%; font-size: 16px; }
+.float-heart.h4 { left: 80%; top: 46%; font-size: 15px; }
+
+/* Envelope face */
+.face {
+  position: absolute;
+  width: 90%;
+  height: 75%;
+  top: 40px;
+  left: 5%;
+  display: grid;
+  place-items: center;
+  opacity: 0.95;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Letter inside */
+/* .letter {
+  position: absolute;
+  width: 80%;
+  height: 100%;
+  left: 10%;
+  bottom: -20px;             
+  padding: 20px;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  color: pink;
+  background: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.07);
+  transform: translateY(10px) scale(0.95);
+  opacity: 0;
+  transition: transform 520ms cubic-bezier(.2,.9,.18,1), opacity 360ms;
+  z-index: 3;
+} */
+
+/* Typewriter headline */
+.typewriter {
+  margin: 0 0 8px 0;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 60px;
+  color: var(--accent);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.typewriter .txt {
+  display: inline-block;
+  white-space: nowrap;
+  overflow: hidden;
+  max-width: 0;                 /* start hidden */
+  box-sizing: content-box;
+}
+.typewriter .cursor {
+  opacity: 0;
+  transform: translateY(0);
+}
+
+/* letter text style */
+.body { font-size: 14px; color: #7a5060; line-height: 1.5; text-align:center; }
+
+/* small responsive */
+@media (max-width:420px){
+  .envelope{width:300px;height:180px}
+}
+
+/* Open arrow below envelope */
+.open-arrow {
+
+  .open-arrow {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  animation: pulse 1400ms infinite ease-in-out;
+  color: var(--accent);
+  font-weight: 700;
+  user-select: none;
+
+  transition: opacity 300ms ease, transform 300ms ease;
+}
+
+  /* margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  animation: pulse 1400ms infinite ease-in-out;
+  color: var(--accent);
+  font-weight: 700;
+  user-select: none; */
+  
+}
+.open-arrow .arrow-tip {
+  font-size: 20px;
+  transform: translateY(0);
+}
+.open-arrow .arrow-text {
+  font-size: 12px;
+  color: #7a4560;
+  text-transform: lowercase;
+  letter-spacing: 0.6px;
+}
+
+/* pulse for arrow */
+@keyframes pulse {
+  0% { transform: translateY(0) scale(1); opacity: 1; }
+  50% { transform: translateY(-6px) scale(1.03); opacity: 0.95; }
+  100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+/* heart beat keyframe */
+@keyframes beat {
+  0%{ transform: translateX(-50%) scale(1) }
+  40%{ transform: translateX(-50%) scale(1.18) }
+  70%{ transform: translateX(-50%) scale(0.96) }
+  100%{ transform: translateX(-50%) scale(1.04) }
+}
+
+/* floating heart animation (rise & fade) */
+@keyframes floatUp {
+  0% { transform: translateY(0) scale(0.8); opacity: 0; }
+  10% { opacity: 1; }
+  60% { transform: translateY(-90px) scale(1.1); opacity: 1; }
+  100% { transform: translateY(-150px) scale(0.9); opacity: 0; }
+}
+
+/* Typewriter animation */
+@keyframes typing {
+  from { max-width: 0; }
+  to   { max-width: 360px; } /* enough to reveal the text */
+}
+@keyframes blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+/* Triggered state when opened */
+input:checked + label .flap::before {
+  transform: rotateX(180deg) translateY(-22px);
+}
+
+input:checked + label .heart {
+  transform: translateX(-50%) scale(1);
+  opacity: 1;
+  animation: beat 900ms ease-in-out 1;
+  transition-delay: 140ms;
+}
+
+/* start floating hearts shortly after opening */
+input:checked + label .float-heart {
+  animation: floatUp 1600ms cubic-bezier(.2,.9,.2,1);
+  animation-fill-mode: forwards;
+}
+
+/* give each float heart a slightly different delay/scale */
+input:checked + label .float-heart.h1 { animation-delay: 300ms; transform-origin:left top; }
+input:checked + label .float-heart.h2 { animation-delay: 420ms; transform-origin:center; font-size:18px; }
+input:checked + label .float-heart.h3 { animation-delay: 540ms; transform-origin:right; }
+input:checked + label .float-heart.h4 { animation-delay: 660ms; transform-origin:left; }
+
+/* letter pops after heart */
+input:checked + label .letter {
+  transform: translateY(-110px) scale(1);
+  opacity: 1;
+  transition-delay: 420ms;
+}
+
+/* typewriter starts after some delay so heart and letter appear first */
+input:checked + label .typewriter .txt {
+  animation: typing 2200ms steps(36) 0.9s forwards;
+}
+input:checked + label .typewriter .cursor {
+  opacity: 1;
+  animation: blink 1s steps(1) 0.9s infinite;
+}
+
+/* envelope lift */
+input:checked + label .envelope { transform: translateY(-6px) scale(1.005); }
+
+/* hide the open arrow when opened */
+input:checked + label .open-arrow { opacity: 0; transform: translateY(-6px); pointer-events: none; transition: opacity 220ms; }
+
+/* small decorative transitions */
+.note { margin-top: 12px; font-size: 13px; color: var(--muted); }
+
+
+/* .letter {
+  position: absolute;
+  width: 80%;
+  height: 100%;
+  left: 10%;
+  bottom: 50px;
+  padding: 15px;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  color: pink;
+  background: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.07);
+  transform: translateY(10px) scale(0.95);
+  opacity: 0;
+  transition: transform 520ms cubic-bezier(.2,.9,.18,1), opacity 360ms;
+  z-index: 3;
+} */
+
+.letter {
+  position: relative;
+  width: 90%;
+  left: 5%;
+  bottom: -20px;              
+  padding: 10px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.10);
+  transform: translateY(10px) scale(0.95);
+  opacity: 0;
+  transition: transform 520ms cubic-bezier(.2,.9,.18,1), opacity 600ms;
+  z-index: 4;
+
+  /* NEW FIXES ↓ */
+  max-height: none;          
+  overflow: visible;          
+  height: auto;               
+}
